@@ -3,8 +3,9 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { MessageCircle, Globe, ArrowRight, Menu, X } from 'lucide-react';
+import { MessageCircle, Globe, ArrowRight, Menu, X, Sparkles } from 'lucide-react';
 import type { Dict } from '@/types/dict';
+import { FreeTrialModal } from './FreeTrialModal';
 
 interface HeaderProps {
   locale: string;
@@ -17,6 +18,7 @@ export function Header({ locale, dict }: HeaderProps) {
   const switchLocale = isAr ? 'en' : 'ar';
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [isTrialOpen, setIsTrialOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
   const redirectedPathName = (targetLocale: string) => {
@@ -164,6 +166,16 @@ export function Header({ locale, dict }: HeaderProps) {
             <span className="font-sans text-[12px]">{isAr ? 'English' : 'عربي'}</span>
           </Link>
 
+          {/* 3-Day Free Trial Button */}
+          <button
+            type="button"
+            onClick={() => setIsTrialOpen(true)}
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-[#0084d3]/30 bg-[#0084d3]/10 hover:bg-[#0084d3]/20 px-3 py-2 text-xs font-bold text-[#0084d3] transition-all active:scale-95 cursor-pointer"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>{isAr ? 'تجربة مجانية 3 أيام' : '3-Day Free Trial'}</span>
+          </button>
+
           {/* Quick Primary CTA Button */}
           <button
             type="button"
@@ -239,6 +251,7 @@ export function Header({ locale, dict }: HeaderProps) {
           </div>
         </div>
       )}
+      <FreeTrialModal isOpen={isTrialOpen} onClose={() => setIsTrialOpen(false)} locale={locale} />
     </header>
   );
 }

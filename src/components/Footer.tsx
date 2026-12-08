@@ -55,6 +55,10 @@ export function Footer({ locale, dict }: FooterProps) {
           <a href="#contact" className="hover:text-[#0084d3] transition-colors">
             {dict?.nav?.contact || (isAr ? 'تواصل معنا' : 'Contact us')}
           </a>
+          <span>·</span>
+          <a href="mailto:info@nexiiva.com" className="hover:text-[#0084d3] transition-colors font-semibold text-[#0084d3]">
+            info@nexiiva.com
+          </a>
         </div>
       </div>
     </footer>

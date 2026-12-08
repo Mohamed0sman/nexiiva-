@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import nodemailer from 'nodemailer';
 
-const NOTIFICATION_EMAIL = 'Mostafa.adel.esmaiel@gmail.com';
+const NOTIFICATION_EMAIL = 'info@nexiiva.com';
 const WHATSAPP_NUMBER = '01004131154';
 
 export async function POST(req: Request) {
@@ -61,9 +61,11 @@ export async function POST(req: Request) {
         });
 
         const subject =
-          data.type === 'pilot'
-            ? `[Nexiiva Pilot Request] ${data.companyName || data.company || ''} - ${data.fullName || data.name || ''}`
-            : `[Nexiiva Inquiries] ${data.interest || data.subject || 'New Contact'} from ${data.name || ''} (${data.company || ''})`;
+          data.type === 'free_trial'
+            ? `[Nexiiva 3-Day Free Trial] ${data.company || ''} - ${data.name || ''}`
+            : data.type === 'pilot'
+              ? `[Nexiiva Pilot Request] ${data.companyName || data.company || ''} - ${data.fullName || data.name || ''}`
+              : `[Nexiiva Inquiries] ${data.interest || data.subject || 'New Contact'} from ${data.name || ''} (${data.company || ''})`;
 
         const html = `
           <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 620px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff;">
@@ -116,7 +118,7 @@ export async function POST(req: Request) {
             </div>
             
             <div style="margin-top: 20px; font-size: 11px; color: #94a3b8; text-align: center;">
-              Dispatched automatically by Nexiiva Web Engine to Eng. Mostafa Adel (mostafa.adel.esmaiel@gmail.com).
+              Dispatched automatically by Nexiiva Web Engine to info@nexiiva.com.
             </div>
           </div>
         `;
