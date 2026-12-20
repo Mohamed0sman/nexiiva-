@@ -10,7 +10,7 @@ interface ContactSectionProps {
 }
 
 const EMAIL = 'Mostafa.adel.esmaiel@gmail.com';
-const WHATSAPP_URL = 'https://wa.me/201004131154';
+const WHATSAPP_URL = 'mailto:info@nexiiva.com';
 
 export function ContactSection({ locale, dict }: ContactSectionProps) {
   const isAr = locale === 'ar';
@@ -93,11 +93,11 @@ export function ContactSection({ locale, dict }: ContactSectionProps) {
     setErrorMessage('');
   };
 
-  const getWhatsAppFollowupLink = () => {
+  const getEmailFollowupLink = () => {
     const text = isAr
       ? `مرحباً م. مصطفى عادل، تواصلت معكم عبر موقع نكسيفا بخصوص: ${interest} - الاسم: ${name} (${company}).`
       : `Hello Eng. Mostafa, I reached out through the Nexiiva platform regarding: ${interest} - ${name} (${company}).`;
-    return `https://wa.me/201004131154?text=${encodeURIComponent(text)}`;
+    return `mailto:info@nexiiva.com`;
   };
 
   return (
@@ -125,7 +125,7 @@ export function ContactSection({ locale, dict }: ContactSectionProps) {
           {/* Left Column: Direct Communication Channels & Mutual NDA Assurance */}
           <div className="lg:col-span-5 space-y-4">
             
-            {/* WhatsApp Direct Card */}
+            {/* Email Direct Card */}
             <a
               href={WHATSAPP_URL}
               target="_blank"
@@ -138,10 +138,10 @@ export function ContactSection({ locale, dict }: ContactSectionProps) {
                 </div>
                 <div>
                   <div className="font-bold text-sm text-emerald-950">
-                    {isAr ? 'واتساب الإدارة المباشر' : 'WhatsApp Direct Engineering'}
+                    {isAr ? 'البريد الإلكتروني الإدارة المباشر' : 'Email Direct Engineering'}
                   </div>
                   <div className="font-mono text-xs text-emerald-700 font-semibold mt-0.5">
-                    01004131154 (+20)
+                    info@nexiiva.com
                   </div>
                 </div>
               </div>
@@ -221,13 +221,13 @@ export function ContactSection({ locale, dict }: ContactSectionProps) {
                 {/* Quick actions after submit */}
                 <div className="pt-2 flex flex-col sm:flex-row gap-3 items-stretch">
                   <a
-                    href={getWhatsAppFollowupLink()}
+                    href={getEmailFollowupLink()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-colors"
                   >
                     <MessageCircle className="w-4 h-4 fill-current" />
-                    <span>{isAr ? 'متابعة عبر واتساب (01004131154)' : 'Quick WhatsApp Confirmation'}</span>
+                    <span>{isAr ? 'متابعة عبر البريد الإلكتروني (info@nexiiva.com)' : 'Quick Email Confirmation'}</span>
                   </a>
 
                   <button
@@ -309,13 +309,13 @@ export function ContactSection({ locale, dict }: ContactSectionProps) {
                     />
                   </div>
 
-                  {/* Phone / WhatsApp */}
+                  {/* Phone / Email */}
                   <div>
                     <label
                       htmlFor="ph"
                       className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5"
                     >
-                      {dict?.contact?.phoneLabel || (isAr ? 'رقم الهاتف / واتساب' : 'Phone / WhatsApp')}
+                      {dict?.contact?.phoneLabel || (isAr ? 'رقم الهاتف / البريد الإلكتروني' : 'Phone / Email')}
                     </label>
                     <input
                       id="ph"

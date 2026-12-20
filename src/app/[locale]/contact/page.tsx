@@ -64,13 +64,13 @@ export default async function ContactPage({ params }: Props) {
                   <div>
                     <strong className="text-slate-900 block font-mono-tag text-xs">WHATSAPP & MOBILE</strong>
                     <a
-                      href="https://wa.me/201004131154"
+                      href="mailto:info@nexiiva.com"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-xs text-emerald-700 hover:underline font-mono-tag font-bold flex items-center gap-1.5 mt-0.5"
                     >
                       <MessageCircle className="h-4 w-4" />
-                      <span>+20 100 413 1154 (01004131154)</span>
+                      <span>info@nexiiva.com</span>
                     </a>
                   </div>
                 </div>
@@ -96,16 +96,16 @@ export default async function ContactPage({ params }: Props) {
                 </div>
               </div>
 
-              {/* Direct WhatsApp Action Box */}
+              {/* Direct Email Action Box */}
               <div className="pt-4 border-t border-slate-100">
                 <a
-                  href="https://wa.me/201004131154?text=Hello%20Eng.%20Mostafa%2C%20I%20am%20contacting%20you%20regarding%20Nexiiva%20industrial%20digital%20twins."
+                  href="mailto:info@nexiiva.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 px-4 py-3 text-xs font-bold text-white shadow-sm transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  <span>Start WhatsApp Conversation</span>
+                  <span>Start Email Conversation</span>
                 </a>
               </div>
             </div>

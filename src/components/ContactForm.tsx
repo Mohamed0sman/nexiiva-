@@ -52,10 +52,10 @@ export function ContactForm() {
     reset();
   };
 
-  const getWhatsAppLink = () => {
-    if (!lastSubmittedData) return 'https://wa.me/201004131154';
+  const getEmailLink = () => {
+    if (!lastSubmittedData) return 'mailto:info@nexiiva.com';
     const message = `Hello Eng. Mostafa,\nI sent an inquiry via the Nexiiva contact form:\n\n• Name: ${lastSubmittedData.name}\n• Company: ${lastSubmittedData.company}\n• Email: ${lastSubmittedData.email}\n• Subject: ${lastSubmittedData.subject}\n• Message: ${lastSubmittedData.message}`;
-    return `https://wa.me/201004131154?text=${encodeURIComponent(message)}`;
+    return `mailto:info@nexiiva.com`;
   };
 
   const getMailtoLink = () => {
@@ -76,16 +76,16 @@ export function ContactForm() {
           Your inquiry has been received and dispatched to <strong className="text-slate-900">Mostafa.adel.esmaiel@gmail.com</strong>.
         </p>
 
-        {/* WhatsApp & Email Action */}
+        {/* Email & Email Action */}
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
           <a
-            href={getWhatsAppLink()}
+            href={getEmailLink()}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-colors"
           >
             <MessageCircle className="h-4 w-4" />
-            <span>Chat on WhatsApp (01004131154)</span>
+            <span>Chat on Email (info@nexiiva.com)</span>
           </a>
 
           <a
@@ -212,13 +212,13 @@ export function ContactForm() {
       <div className="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100">
         <span className="font-mono-tag">Direct notification to Mostafa Adel</span>
         <a
-          href="https://wa.me/201004131154"
+          href="mailto:info@nexiiva.com"
           target="_blank"
           rel="noopener noreferrer"
           className="text-emerald-700 font-bold hover:underline inline-flex items-center gap-1"
         >
           <MessageCircle className="h-3.5 w-3.5" />
-          <span>WhatsApp: 01004131154</span>
+          <span>Email: info@nexiiva.com</span>
         </a>
       </div>
     </form>

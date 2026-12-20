@@ -34,26 +34,46 @@ export function ProductsSection({ locale, dict }: ProductsSectionProps) {
     'Instructor console for fault injection and scoring',
   ]);
 
-  const screenshots = dict?.products?.screenshots || [
+  const screenshots = [
     {
-      caption: isAr ? 'عمود التقطير الجوي (Atmospheric Column)' : 'Atmospheric column (CDU)',
-      src: '/assets/screens/cdu-atm-column.webp',
+      caption: isAr ? 'محطة الغاز - وعاء فصل الضاغط (صفحة PFD، الثيم الكلاسيك)' : 'Gas plant - Compressor KO drum (PFD page, classic theme)',
+      alt: isAr ? 'صفحة مخطط عمليات لمحطة معالجة غاز بالثيم الكلاسيك الرمادي: ثلاثة أوعية فصل رأسية مع مؤشرات المستوى ومفاتيح المستوى، ومضخّتا نقل، وخط عداد التصريف وخطوط التصدير ووعاء الفصل الآمن.' : 'Process flow diagram page of a gas processing plant simulation in the classic grey theme: three vertical knock-out vessels with level indication and level switches, two transfer pumps, the drain meter line and the export and safety KO drum lines.',
+      src: '/assets/showcase/01_gas-plant_compressor-ko-drum_pfd_classic-theme.webp',
     },
     {
-      caption: isAr ? 'عمود التفريغ (Vacuum Column)' : 'Vacuum column (VDU)',
-      src: '/assets/screens/vdu-vacuum-column.webp',
+      caption: isAr ? 'محطة الغاز - مزيل الغازات من الماء (صفحة PFD، الثيم الكلاسيك)' : 'Gas plant - Water degasser (PFD page, classic theme)',
+      alt: isAr ? 'صفحة مزيل الغازات من الماء بالثيم الكلاسيك الرمادي: وعاء مزيل غازات رأسي مع مؤشر المستوى، ووعاء أفقي، ومضخّتا نقل، وقياس التدفق مع قيم المجمّع، وخطوط دخول المياه المنتجة ومخارج المصيدة الآمنة والتحميل والمحطة.' : 'Water degasser page in the classic grey theme: vertical degasser vessel with level indication, a horizontal drum, two transfer pumps, flow measurement with totaliser values, and the produced water inlet lines and the outlets to the safety trap, loading and plant.',
+      src: '/assets/showcase/02_gas-plant_water-degasser_pfd_classic-theme.webp',
     },
     {
-      caption: isAr ? 'قطار تسخين الخام (Crude Preheat Train)' : 'Crude preheat train',
-      src: '/assets/screens/crude-preheat-train.webp',
+      caption: isAr ? 'محطة الغاز - منظومة الزيت الساخن (صفحة PFD، الثيم الأصلي)' : 'Gas plant - Hot oil system (PFD page, original theme)',
+      alt: isAr ? 'صفحة منظومة الزيت الساخن بالثيم الأصلي الداكن: وعاء تمدد أفقي، وثلاث مضخات تدوير، وسخّانان مع نافخات، وتغذية غاز الوقود وخطوط التغذية والعودة لمبادلات العملية.' : 'Hot oil system page in the original dark theme: horizontal hot oil expansion vessel, three circulation pumps, two hot oil heaters with blower packages, fuel gas feed and the supply and return headers to the process heat exchangers.',
+      src: '/assets/showcase/03_gas-plant_hot-oil-system_pfd_original-theme.webp',
     },
     {
-      caption: isAr ? 'قيم العملية الحية (Live Process Values)' : 'Live process values',
-      src: '/assets/screens/live-process-values.webp',
+      caption: isAr ? 'محطة الغاز - وعاء الفصل الآمن والشعلات (صفحة PFD، الثيم الأصلي)' : 'Gas plant - Safety KO drum and flares (PFD page, original theme)',
+      alt: isAr ? 'صفحة وعاء الفصل الآمن بالثيم الأصلي الداكن: أوعية فصل مع مؤشرات المستوى، ومضخّتان، وخطوط التصريف والشعلة الواردة، وشعلة أمان وشعلة محصورة بمدخنتين.' : 'Safety knock-out drum page in the original dark theme: KO vessels with level indication, two pumps, incoming drain and flare headers, a safety flare stack and a confined flare with two stacks.',
+      src: '/assets/showcase/04_gas-plant_safety-ko-drum-and-flares_pfd_original-theme.webp',
     },
     {
-      caption: isAr ? '١٢ منحنى حي في نفس الوقت (12 Live Trends)' : '12 live trends at once',
-      src: '/assets/screens/live-trends-12.webp',
+      caption: isAr ? 'وحدة تقطير الخام - العمود الجوي (صفحة PFD)' : 'CDU - Atmospheric distillation column (PFD page)',
+      alt: isAr ? 'مخطط عمليات لوحدة تقطير الخام: العمود الجوي مع توزيع درجات الحرارة، والفرن، ووعاء القمة، ومعالجات الجوانب، والمضخات وصمامات التحكم، ومعدلات تدفق النافثا والكيروسين والديزل الخفيف ومتبقي الجو إلى وحدة التفريغ.' : 'Crude distillation unit PFD: atmospheric column with temperature profile, fired heater, overhead drum, side strippers, pumps and control valves, with naphtha, kerosene and light diesel product flows and the atmospheric residue to the vacuum unit.',
+      src: '/assets/showcase/05_cdu_atmospheric-column_pfd_original-theme.webp',
+    },
+    {
+      caption: isAr ? 'وحدة التقطير تحت التفريغ - عمود التفريغ (صفحة PFD)' : 'VDU - Vacuum distillation column (PFD page)',
+      alt: isAr ? 'مخطط عمليات لوحدة التقطير تحت التفريغ: عمود التفريغ مع قراءات الحرارة، وسخّان التفريغ، والمقذوف، والسحوبات الجانبية (زيت الغاز الخفيف والثقيل)، ومتبقي التفريغ وخطوط عودة الدوران.' : 'Vacuum distillation unit PFD: vacuum column with temperature readings, vacuum heater, ejector, side draws (light and heavy vacuum gas oil), vacuum residue and the pump-around returns.',
+      src: '/assets/showcase/06_vdu_vacuum-column_pfd_original-theme.webp',
+    },
+    {
+      caption: isAr ? 'محطة المشغّل - واجهات صمامات التحكم' : 'Operator station - Control valve faceplates',
+      alt: isAr ? 'واجهات صمامات التحكم: حلقات التتالي الرئيسية والتابعة للفرن وحلقات المستوى والتدفق والضغط، لكل منها أشرطة PV وSP وOP ومحدد تلقائي/يدوي ومؤشر الانحراف وإدخال النقطة المرجعية.' : 'Control valve faceplates: furnace cascade master and slave loops and level, flow and pressure loops, each with PV, SP and OP bars, AUTO/MAN selector, deviation indicator and set-point entry.',
+      src: '/assets/showcase/07_operator-station_control-valve-faceplates_original-theme.webp',
+    },
+    {
+      caption: isAr ? 'محطة المشغّل - المنحنيات اللحظية للعملية' : 'Operator station - Live process trends',
+      alt: isAr ? 'لوحة المنحنيات اللحظية: منحنيات لحرارة مخرج الفرن وضغط العمود والمستويات والتفريغ وتدفقات المنتجات ومستويات السحب، مع دليل بالقيم الحية ومحدد لنافذة الزمن.' : 'Live trends dashboard: trend panels for furnace outlet temperatures, column pressure and levels, vacuum, product flows and draw levels, with a legend of live values and a time-window selector.',
+      src: '/assets/showcase/08_operator-station_live-process-trends_original-theme.webp',
     },
   ];
 

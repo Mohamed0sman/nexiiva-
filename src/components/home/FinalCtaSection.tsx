@@ -13,7 +13,7 @@ interface FinalCtaSectionProps {
 
 export function FinalCtaSection({ locale, dict }: FinalCtaSectionProps) {
   const isAr = locale === 'ar';
-  const verifiedPhone = '01004131154';
+  const verifiedPhone = 'info@nexiiva.com';
   const verifiedEmail = 'Mostafa.adel.esmaiel@gmail.com';
 
   const [name, setName] = useState('');
@@ -49,9 +49,9 @@ export function FinalCtaSection({ locale, dict }: FinalCtaSectionProps) {
     setIsSubmitted(true);
   };
 
-  const getWhatsAppSubmitLink = () => {
+  const getEmailSubmitLink = () => {
     const text = `Hello Eng. Mostafa,\n\nInquiry from Nexiiva website:\n• Name: ${name || 'N/A'}\n• Company: ${company || 'N/A'}\n• Interested in: ${interest}\n• Email: ${email || 'N/A'}\n\nMessage:\n${message || 'Please contact me regarding this inquiry.'}`;
-    return `https://wa.me/201004131154?text=${encodeURIComponent(text)}`;
+    return `mailto:info@nexiiva.com`;
   };
 
   const getMailtoSubmitLink = () => {
@@ -81,7 +81,7 @@ export function FinalCtaSection({ locale, dict }: FinalCtaSectionProps) {
                 : 'Send us a message and we will reply by email.')}
           </p>
 
-          {/* Direct Email & WhatsApp Contacts */}
+          {/* Direct Email & Email Contacts */}
           <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono text-slate-700">
             <span className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-3 py-1.5 shadow-2xs">
               <Mail className="h-3.5 w-3.5 text-sky-600" />
@@ -93,9 +93,9 @@ export function FinalCtaSection({ locale, dict }: FinalCtaSectionProps) {
 
             <span className="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-3 py-1.5 shadow-2xs">
               <MessageSquare className="h-3.5 w-3.5 text-emerald-600" />
-              <strong>{isAr ? 'واتساب:' : 'WhatsApp:'}</strong>{' '}
+              <strong>{isAr ? 'البريد الإلكتروني:' : 'Email:'}</strong>{' '}
               <a
-                href="https://wa.me/201004131154"
+                href="mailto:info@nexiiva.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-emerald-700 font-bold hover:underline"
@@ -125,16 +125,16 @@ export function FinalCtaSection({ locale, dict }: FinalCtaSectionProps) {
                     : 'Thank you for reaching out to Nexiiva. Our engineering team will review your inquiry and reply via email within 24 hours.'}
                 </p>
 
-                {/* Instant WhatsApp / Mailto Buttons */}
+                {/* Instant Email / Mailto Buttons */}
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                   <a
-                    href={getWhatsAppSubmitLink()}
+                    href={getEmailSubmitLink()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 px-5 py-2.5 text-xs font-bold text-white shadow-2xs transition-colors"
                   >
                     <MessageSquare className="h-4 w-4" />
-                    <span>{isAr ? 'فتح المحادثة عبر واتساب' : 'Open in WhatsApp'}</span>
+                    <span>{isAr ? 'فتح المحادثة عبر البريد الإلكتروني' : 'Open in Email'}</span>
                   </a>
 
                   <a
@@ -263,13 +263,13 @@ export function FinalCtaSection({ locale, dict }: FinalCtaSectionProps) {
                   </button>
 
                   <a
-                    href={getWhatsAppSubmitLink()}
+                    href={getEmailSubmitLink()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:underline"
                   >
                     <MessageSquare className="h-4 w-4" />
-                    <span>{isAr ? 'أو تواصل فوراً عبر واتساب' : 'Or chat instantly via WhatsApp'}</span>
+                    <span>{isAr ? 'أو تواصل فوراً عبر البريد الإلكتروني' : 'Or chat instantly via Email'}</span>
                   </a>
                 </div>
               </form>
@@ -314,7 +314,7 @@ export function FinalCtaSection({ locale, dict }: FinalCtaSectionProps) {
                   : 'Eng. Mostafa Adel (Founder & CEO)'}
               </p>
               <p className="mt-1 text-xs text-slate-800 font-bold">
-                WhatsApp: 01004131154
+                Email: info@nexiiva.com
               </p>
               <p className="text-xs text-slate-800 font-bold">
                 Email: Mostafa.adel.esmaiel@gmail.com

@@ -92,7 +92,7 @@ export default async function PlatformPage({ params }: Props) {
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8">
               <MonitorFrame
-                src="/assets/screens/cdu-atm-column-pfd.png"
+                src="/assets/showcase/05_cdu_atmospheric-column_pfd_original-theme.webp"
                 alt="Atmospheric Distillation Column PFD Console"
                 title="T-101 ATMOSPHERIC DISTILLATION COLUMN"
                 caption="Full PFD view showing column trays, side draws, reflux drum V-101, and furnace H-101"
@@ -165,7 +165,7 @@ export default async function PlatformPage({ params }: Props) {
 
             <div className="lg:col-span-8">
               <MonitorFrame
-                src="/assets/screens/preheat-train-pfd.png"
+                src="/assets/showcase/03_gas-plant_hot-oil-system_pfd_original-theme.webp"
                 alt="Preheat Train Process Diagram"
                 title="PREHEAT EXCHANGER TRAIN & DESALTER INTEGRATION"
                 caption="Dynamic thermal exchange modeling between crude feed and column side-draws"
@@ -179,7 +179,7 @@ export default async function PlatformPage({ params }: Props) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8">
               <MonitorFrame
-                src="/assets/screens/instructor-console.png"
+                src="/assets/showcase/07_operator-station_control-valve-faceplates_original-theme.webp"
                 alt="Instructor Console Screenshot"
                 title="SUPERVISORY INSTRUCTOR CONSOLE"
                 caption="Fault injection matrix, scenario presets, and real-time trainee observation"

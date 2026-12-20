@@ -4,7 +4,6 @@ import { HeroSection } from '@/components/home/HeroSection';
 import { DemoSection } from '@/components/home/DemoSection';
 import { ImpactSection } from '@/components/home/ImpactSection';
 import { AboutSection } from '@/components/home/AboutSection';
-import { TeamSection } from '@/components/home/TeamSection';
 import { ProductsSection } from '@/components/home/ProductsSection';
 import { PlansSection } from '@/components/home/PlansSection';
 import { ContactSection } from '@/components/home/ContactSection';
@@ -34,7 +33,6 @@ export default async function HomePage({ params }: Props) {
       <AboutSection locale={locale} dict={messages} />
 
       {/* 5. THE TEAM — Leadership & Founders (4 Founding Leaders) */}
-      <TeamSection locale={locale} dict={messages} />
 
       {/* 6. OUR PRODUCTS — Nexiiva OTS with 5-Screenshot Gallery & Click-to-Zoom Lightbox */}
       <ProductsSection locale={locale} dict={messages} />

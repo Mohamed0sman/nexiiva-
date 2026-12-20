@@ -4,7 +4,7 @@ import path from 'path';
 import nodemailer from 'nodemailer';
 
 const NOTIFICATION_EMAIL = 'info@nexiiva.com';
-const WHATSAPP_NUMBER = '01004131154';
+const WHATSAPP_NUMBER = 'info@nexiiva.com';
 
 export async function POST(req: Request) {
   try {
@@ -39,7 +39,7 @@ export async function POST(req: Request) {
 
     console.log('=== [NEXIIVA NEW LEAD TRANSMISSION] ===');
     console.log(`To: ${NOTIFICATION_EMAIL}`);
-    console.log(`WhatsApp Contact: ${WHATSAPP_NUMBER}`);
+    console.log(`Email Contact: ${WHATSAPP_NUMBER}`);
     console.log(JSON.stringify(leadRecord, null, 2));
 
     // 2. Optional SMTP dispatch if environment variables are provided
@@ -89,7 +89,7 @@ export async function POST(req: Request) {
                   </td>
                 </tr>
                 <tr>
-                  <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Phone / WhatsApp</td>
+                  <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Phone / Email</td>
                   <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: #0f172a; font-weight: 600;">
                     ${data.phone ? `<a href="https://wa.me/${data.phone.replace(/[^0-9]/g, '')}" style="color: #059669; text-decoration: underline;">${data.phone}</a>` : '—'}
                   </td>
@@ -113,7 +113,7 @@ export async function POST(req: Request) {
               <p style="margin: 0 0 6px 0; font-weight: 600; color: #0f172a;">Quick Actions for Eng. Mostafa Adel:</p>
               <ul style="margin: 0; padding-left: 20px; color: #475569;">
                 <li>Click <strong>Reply</strong> in your email client to respond directly to <a href="mailto:${data.email}">${data.email || 'the client'}</a>.</li>
-                ${data.phone ? `<li>Open WhatsApp: <a href="https://wa.me/${data.phone.replace(/[^0-9]/g, '')}" style="color: #059669; font-weight: 600;">Chat with client on WhatsApp</a></li>` : ''}
+                ${data.phone ? `<li>Open Email: <a href="https://wa.me/${data.phone.replace(/[^0-9]/g, '')}" style="color: #059669; font-weight: 600;">Chat with client on Email</a></li>` : ''}
               </ul>
             </div>
             

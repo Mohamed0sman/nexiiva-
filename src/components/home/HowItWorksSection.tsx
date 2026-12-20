@@ -31,7 +31,7 @@ export function HowItWorksSection({ locale = 'en', dict }: HowItWorksSectionProp
         (locale === 'ar'
           ? 'يتدرب المشغلون على شاشات واقعية لنظام التحكم الموزع مع مخططات PFD حية، إنذارات، لوحات صمامات، و12 مؤشراً بيانياً متزامناً لمراقبة السلوك الهيدروليكي والحراري.'
           : 'Operators train on authentic distributed control system (DCS) displays with live PFD schematics, interactive faceplates, and 12 synchronized multi-pen trends.'),
-      src: '/assets/screens/cdu-atm-column-pfd.png',
+      src: '/assets/showcase/05_cdu_atmospheric-column_pfd_original-theme.webp',
       alt: 'Atmospheric Distillation Column PFD Console',
       caption:
         locale === 'ar'
@@ -70,7 +70,7 @@ export function HowItWorksSection({ locale = 'en', dict }: HowItWorksSectionProp
         (locale === 'ar'
           ? 'يتحكم المدرب في إطلاق أعطال مسبقة أو فورية (توقف مضخات، استعصاء صمامات، تسريب أنابيب أفران) مع إمكانية تجميد المحاكاة وتحليل الخطأ الجذري.'
           : 'Instructors trigger pre-programmed or live process upsets (pump trips, valve stiction, furnace leaks) with instant scenario freeze and root-cause replay capabilities.'),
-      src: '/assets/screens/instructor-console.png',
+      src: '/assets/showcase/07_operator-station_control-valve-faceplates_original-theme.webp',
       alt: 'Instructor Supervisory Console',
       caption:
         locale === 'ar'
@@ -109,7 +109,7 @@ export function HowItWorksSection({ locale = 'en', dict }: HowItWorksSectionProp
         (locale === 'ar'
           ? 'يتم تسجيل كل إجراء يقوم به المشغل ومطابقته بدقة مع إجراءات التشغيل القياسية (SOP). تقارير تقييم تفصيلية وشهادات اعتماد تثبت كفاءة الكادر قبل تسلم الوردية الحية.'
           : 'Every trainee action is timestamped against standard operating procedures. Receive an itemized performance breakdown and verification certificate before live plant shifts.'),
-      src: '/assets/screens/preheat-train-pfd.png',
+      src: '/assets/showcase/03_gas-plant_hot-oil-system_pfd_original-theme.webp',
       alt: 'Preheat Train Process Diagram',
       caption:
         locale === 'ar'

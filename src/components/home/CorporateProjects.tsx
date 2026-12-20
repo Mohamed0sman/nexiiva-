@@ -45,7 +45,7 @@ export function CorporateProjects({ locale }: CorporateProjectsProps) {
           : 'Crude Preheat Train Thermal-Hydraulic Network Model',
       sector: isAr ? 'شبكات التبادل الحراري والمضخات' : 'Heat Transfer & Pumping',
       status: isAr ? 'منجز ومختبر' : 'Validated',
-      image: '/assets/screens/preheat-train-pfd.png',
+      image: '/assets/showcase/03_gas-plant_hot-oil-system_pfd_original-theme.webp',
       scope:
         isAr
           ? 'نمذجة ديناميكية متقدمة لسلسلة المبادلات الحرارية متعددة المراحل مع حسابات دقيقة للهبوط في الضغط والاتزان الحراري وتجاوزات صمامات الأمان.'
@@ -66,7 +66,7 @@ export function CorporateProjects({ locale }: CorporateProjectsProps) {
           : 'Instructor Supervisory Station & Fault Injection Console',
       sector: isAr ? 'أنظمة الإشراف والتحكم الميداني' : 'Supervisory & Safety Control',
       status: isAr ? 'منجز ومختبر للتشغيل' : 'Validated & Operational',
-      image: '/assets/screens/instructor-console.png',
+      image: '/assets/showcase/07_operator-station_control-valve-faceplates_original-theme.webp',
       scope:
         isAr
           ? 'محطة تحكم إشرافية متطورة تمكن مدربي العمليات من إطلاق اضطرابات مسبقة أو فورية على الوحدة وتجميد المشهد وتحليل الخطأ الجذري مع المتدربين.'

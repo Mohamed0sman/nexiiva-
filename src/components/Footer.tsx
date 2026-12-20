@@ -40,10 +40,6 @@ export function Footer({ locale, dict }: FooterProps) {
             {dict?.nav?.about || (isAr ? 'من نحن' : 'About us')}
           </a>
           <span>·</span>
-          <a href="#team" className="hover:text-[#0084d3] transition-colors">
-            {dict?.nav?.team || (isAr ? 'الفريق' : 'Team')}
-          </a>
-          <span>·</span>
           <a href="#products" className="hover:text-[#0084d3] transition-colors">
             {dict?.nav?.products || (isAr ? 'منتجاتنا' : 'Our products')}
           </a>
