@@ -12,7 +12,39 @@ export async function POST(req: Request) {
 
     // Spam honeypot protection
     if (data.honeypot) {
-      return NextResponse.json({ success: true, message: 'Received' });
+      // 3. Web3Forms fallback (no SMTP required)
+    if (!emailSent) {
+      const accessKey = process.env.WEB3FORMS_ACCESS_KEY || '799d4130-5b55-4cd8-baa2-c2f0b26e33e4';
+      try {
+        const w3Res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: accessKey,
+            subject:
+              data.type === 'free_trial'
+                ? `[Nexiiva 3-Day Free Trial] ${data.company || ''} - ${data.name || ''}`
+                : data.type === 'pilot'
+                  ? `[Nexiiva Pilot Request] ${data.companyName || data.company || ''} - ${data.fullName || data.name || ''}`
+                  : `[Nexiiva Inquiry] ${data.interest || data.subject || 'New Contact'} from ${data.name || ''} (${data.company || ''})`,
+            from_name: data.name || data.fullName || 'Nexiiva Website',
+            replyto: data.email || undefined,
+            name: data.name || data.fullName || '—',
+            email: data.email || '—',
+            company: data.company || data.companyName || '—',
+            phone: data.phone || '—',
+            interest: data.interest || data.subject || data.type || 'General',
+            message: data.message || '—',
+          }),
+        });
+        const w3Json = await w3Res.json();
+        emailSent = Boolean(w3Json?.success);
+      } catch (w3Err) {
+        console.error('[Nexiiva Web3Forms Error]', w3Err);
+      }
+    }
+
+    return NextResponse.json({ success: true, message: 'Received' });
     }
 
     const timestamp = new Date().toISOString();
@@ -133,6 +165,38 @@ export async function POST(req: Request) {
         emailSent = true;
       } catch (mailErr) {
         console.error('[Nexiiva Email Dispatch Notice]', mailErr);
+      }
+    }
+
+    // 3. Web3Forms fallback (no SMTP required)
+    if (!emailSent) {
+      const accessKey = process.env.WEB3FORMS_ACCESS_KEY || '799d4130-5b55-4cd8-baa2-c2f0b26e33e4';
+      try {
+        const w3Res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: accessKey,
+            subject:
+              data.type === 'free_trial'
+                ? `[Nexiiva 3-Day Free Trial] ${data.company || ''} - ${data.name || ''}`
+                : data.type === 'pilot'
+                  ? `[Nexiiva Pilot Request] ${data.companyName || data.company || ''} - ${data.fullName || data.name || ''}`
+                  : `[Nexiiva Inquiry] ${data.interest || data.subject || 'New Contact'} from ${data.name || ''} (${data.company || ''})`,
+            from_name: data.name || data.fullName || 'Nexiiva Website',
+            replyto: data.email || undefined,
+            name: data.name || data.fullName || '—',
+            email: data.email || '—',
+            company: data.company || data.companyName || '—',
+            phone: data.phone || '—',
+            interest: data.interest || data.subject || data.type || 'General',
+            message: data.message || '—',
+          }),
+        });
+        const w3Json = await w3Res.json();
+        emailSent = Boolean(w3Json?.success);
+      } catch (w3Err) {
+        console.error('[Nexiiva Web3Forms Error]', w3Err);
       }
     }
 
