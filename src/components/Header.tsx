@@ -110,7 +110,7 @@ export function Header({ locale, dict }: HeaderProps) {
           </Link>
 
           {/* Operational Engine Badge */}
-          <div className="hidden xl:inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-slate-50/80 px-2.5 py-1 text-[11px] font-mono font-medium text-slate-600">
+          <div className="hidden 2xl:inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-slate-50/80 px-2.5 py-1 text-[11px] font-mono font-medium text-slate-600 whitespace-nowrap shrink-0">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
             <span>OTS v8.2 · CDU/VDU</span>
           </div>
@@ -128,7 +128,7 @@ export function Header({ locale, dict }: HeaderProps) {
                   e.preventDefault();
                   handleNavClick(item.id);
                 }}
-                className={`relative px-3.5 py-1.5 text-[13px] font-medium rounded-full transition-all duration-200 ${
+                className={`relative px-3 py-1.5 text-[13px] font-medium rounded-full whitespace-nowrap transition-all duration-200 ${
                   isCurrent
                     ? 'text-[#0084d3] bg-white shadow-xs font-semibold'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
@@ -146,7 +146,7 @@ export function Header({ locale, dict }: HeaderProps) {
           <a
             href="mailto:info@nexiiva.com"
             aria-label="Email: info@nexiiva.com"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-all duration-200 shadow-2xs"
+            className="hidden 2xl:inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 whitespace-nowrap shrink-0 transition-all duration-200 shadow-2xs"
             title="info@nexiiva.com"
           >
             <span className="font-mono text-[11px] tracking-tight">info@nexiiva.com</span>
@@ -155,7 +155,7 @@ export function Header({ locale, dict }: HeaderProps) {
           {/* Language Switcher Segmented Pill */}
           <Link
             href={redirectedPathName(switchLocale)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors select-none"
+            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 whitespace-nowrap shrink-0 transition-colors select-none"
             title="Switch Language"
           >
             <Globe className="w-3.5 h-3.5 text-[#0084d3]" />
@@ -166,7 +166,7 @@ export function Header({ locale, dict }: HeaderProps) {
           <button
             type="button"
             onClick={() => setIsTrialOpen(true)}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-[#0084d3]/30 bg-[#0084d3]/10 hover:bg-[#0084d3]/20 px-3 py-2 text-xs font-bold text-[#0084d3] transition-all active:scale-95 cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-[#0084d3]/30 bg-[#0084d3]/10 hover:bg-[#0084d3]/20 px-3 py-2 text-xs font-bold text-[#0084d3] whitespace-nowrap shrink-0 transition-all active:scale-95 cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>{isAr ? 'تجربة مجانية 3 أيام' : '3-Day Free Trial'}</span>
@@ -176,7 +176,7 @@ export function Header({ locale, dict }: HeaderProps) {
           <button
             type="button"
             onClick={handleCtaClick}
-            className="hidden md:inline-flex items-center gap-1.5 rounded-xl bg-[#0084d3] hover:bg-[#006fb3] px-4 py-2 text-xs font-bold text-white shadow-xs transition-all active:scale-95 cursor-pointer"
+            className="hidden md:inline-flex items-center gap-1.5 rounded-xl bg-[#0084d3] hover:bg-[#006fb3] px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap shrink-0 shadow-xs transition-all active:scale-95 cursor-pointer"
           >
             <span>{dict?.hero?.bookDemo || (isAr ? 'حجز عرض' : 'Book Demo')}</span>
             <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
