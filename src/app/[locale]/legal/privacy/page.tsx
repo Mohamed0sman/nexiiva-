@@ -66,8 +66,8 @@ export default async function PrivacyPage({ params }: Props) {
             <h2 className="text-lg font-bold text-slate-900">4. Inquiries & Data Rights</h2>
             <p>
               For legal inquiries or requests to purge submitted contact data, contact{' '}
-              <a href="mailto:Mostafa.adel.esmaiel@gmail.com" className="font-semibold text-sky-600 hover:underline">
-                Mostafa.adel.esmaiel@gmail.com
+              <a href="mailto:info@nexiiva.com" className="font-semibold text-sky-600 hover:underline">
+                info@nexiiva.com
               </a>.
             </p>
           </section>

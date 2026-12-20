@@ -63,10 +63,10 @@ export function PilotForm() {
   };
 
   const getMailtoLink = () => {
-    if (!lastSubmittedData) return 'mailto:Mostafa.adel.esmaiel@gmail.com';
+    if (!lastSubmittedData) return 'mailto:info@nexiiva.com';
     const subject = `[Nexiiva Pilot Request] ${lastSubmittedData.companyName} - ${lastSubmittedData.fullName}`;
     const body = `Dear Eng. Mostafa Adel,\n\nI have requested a pilot scoping deployment on Nexiiva for:\n• Plant / Unit: ${lastSubmittedData.unitType} at ${lastSubmittedData.companyName} (${lastSubmittedData.siteLocation})\n• Contact: ${lastSubmittedData.fullName} (${lastSubmittedData.roleTitle})\n• Email: ${lastSubmittedData.workEmail}\n\nOperating Scenarios:\n${lastSubmittedData.operatingScenarios || 'Standard critical operational upset training.'}`;
-    return `mailto:Mostafa.adel.esmaiel@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return `mailto:info@nexiiva.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   if (isSubmitted) {
@@ -77,7 +77,7 @@ export function PilotForm() {
         </div>
         <h3 className="text-2xl font-bold text-slate-900">Pilot Request Transmitted</h3>
         <p className="mt-3 text-sm text-slate-700 max-w-md mx-auto leading-relaxed">
-          Your request details have been registered and dispatched directly to <strong className="text-slate-900">Mostafa.adel.esmaiel@gmail.com</strong>.
+          Your request details have been registered and dispatched directly to <strong className="text-slate-900">info@nexiiva.com</strong>.
         </p>
 
         {/* Instant Contact CTA Buttons */}

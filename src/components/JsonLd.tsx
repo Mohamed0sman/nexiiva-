@@ -19,7 +19,7 @@ export function JsonLd({ locale }: { locale: string }) {
         },
         contactPoint: {
           '@type': 'ContactPoint',
-          email: 'Mostafa.adel.esmaiel@gmail.com',
+          email: 'info@nexiiva.com',
           telephone: '+201004131154',
           contactType: 'technical support and sales',
         },

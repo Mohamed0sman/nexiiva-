@@ -66,8 +66,8 @@ export default async function TermsPage({ params }: Props) {
             <h2 className="text-lg font-bold text-slate-900">4. Contact & Inquiries</h2>
             <p>
               Direct all contractual inquiries to{' '}
-              <a href="mailto:Mostafa.adel.esmaiel@gmail.com" className="font-semibold text-sky-600 hover:underline">
-                Mostafa.adel.esmaiel@gmail.com
+              <a href="mailto:info@nexiiva.com" className="font-semibold text-sky-600 hover:underline">
+                info@nexiiva.com
               </a>.
             </p>
           </section>

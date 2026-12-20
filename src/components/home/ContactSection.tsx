@@ -9,7 +9,7 @@ interface ContactSectionProps {
   dict?: Dict;
 }
 
-const EMAIL = 'Mostafa.adel.esmaiel@gmail.com';
+const EMAIL = 'info@nexiiva.com';
 const WHATSAPP_URL = 'mailto:info@nexiiva.com';
 
 export function ContactSection({ locale, dict }: ContactSectionProps) {

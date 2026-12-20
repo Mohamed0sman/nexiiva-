@@ -14,7 +14,7 @@ interface FinalCtaSectionProps {
 export function FinalCtaSection({ locale, dict }: FinalCtaSectionProps) {
   const isAr = locale === 'ar';
   const verifiedPhone = 'info@nexiiva.com';
-  const verifiedEmail = 'Mostafa.adel.esmaiel@gmail.com';
+  const verifiedEmail = 'info@nexiiva.com';
 
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
@@ -317,7 +317,7 @@ export function FinalCtaSection({ locale, dict }: FinalCtaSectionProps) {
                 Email: info@nexiiva.com
               </p>
               <p className="text-xs text-slate-800 font-bold">
-                Email: Mostafa.adel.esmaiel@gmail.com
+                Email: info@nexiiva.com
               </p>
             </div>
 

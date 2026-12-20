@@ -51,10 +51,10 @@ export default async function ContactPage({ params }: Props) {
                   <div>
                     <strong className="text-slate-900 block font-mono-tag text-xs">DIRECT INQUIRIES EMAIL</strong>
                     <a
-                      href="mailto:Mostafa.adel.esmaiel@gmail.com"
+                      href="mailto:info@nexiiva.com"
                       className="text-xs text-sky-600 hover:underline font-mono-tag font-medium break-all"
                     >
-                      Mostafa.adel.esmaiel@gmail.com
+                      info@nexiiva.com
                     </a>
                   </div>
                 </div>

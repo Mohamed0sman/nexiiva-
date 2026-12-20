@@ -59,10 +59,10 @@ export function ContactForm() {
   };
 
   const getMailtoLink = () => {
-    if (!lastSubmittedData) return 'mailto:Mostafa.adel.esmaiel@gmail.com';
+    if (!lastSubmittedData) return 'mailto:info@nexiiva.com';
     const subject = `[Nexiiva Inquiry] ${lastSubmittedData.subject} - ${lastSubmittedData.name}`;
     const body = `Dear Eng. Mostafa Adel,\n\nI contacted Nexiiva with the following inquiry:\n• From: ${lastSubmittedData.name} (${lastSubmittedData.company})\n• Email: ${lastSubmittedData.email}\n• Subject: ${lastSubmittedData.subject}\n\nMessage:\n${lastSubmittedData.message}`;
-    return `mailto:Mostafa.adel.esmaiel@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return `mailto:info@nexiiva.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   if (isSubmitted) {
@@ -73,7 +73,7 @@ export function ContactForm() {
         </div>
         <h3 className="text-xl font-bold text-slate-900">Message Transmitted</h3>
         <p className="mt-2 text-xs text-slate-700 max-w-sm mx-auto leading-relaxed">
-          Your inquiry has been received and dispatched to <strong className="text-slate-900">Mostafa.adel.esmaiel@gmail.com</strong>.
+          Your inquiry has been received and dispatched to <strong className="text-slate-900">info@nexiiva.com</strong>.
         </p>
 
         {/* Email & Email Action */}
