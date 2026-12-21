@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { NexiivaLogo } from '@/components/NexiivaLogo';
 import { ArrowRight, Mail, MessageSquare, CheckCircle2, ShieldCheck, Send } from 'lucide-react';
 import type { Dict } from '@/types/dict';
+import { sendToWeb3Forms } from '@/lib/sendWeb3Form';
 
 interface FinalCtaSectionProps {
   locale: string;
@@ -41,6 +42,7 @@ export function FinalCtaSection({ locale, dict }: FinalCtaSectionProps) {
           message,
         }),
       });
+      await sendToWeb3Forms({ type: 'contact_or_plan', name, company, email, interest, message });
     } catch (err) {
       console.error('Lead post error', err);
     }

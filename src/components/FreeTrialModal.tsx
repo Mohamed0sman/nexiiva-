@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { X, CheckCircle2, Sparkles, Loader2 } from 'lucide-react';
+import { sendToWeb3Forms } from '@/lib/sendWeb3Form';
 
 interface FreeTrialModalProps {
   isOpen: boolean;
@@ -38,6 +39,14 @@ export function FreeTrialModal({ isOpen, onClose, locale }: FreeTrialModalProps)
         }),
       });
       if (!res.ok) throw new Error('Failed to submit');
+      await sendToWeb3Forms({
+        type: 'free_trial',
+        name: name.trim(),
+        company: company.trim(),
+        email: email.trim(),
+        interest: '3-Day Free Trial',
+        message: 'Client requested a 3-day free trial account. Please create credentials and send username/password to their email.',
+      });
       setSubmitted(true);
     } catch {
       setError(isAr ? 'حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.' : 'Something went wrong. Please try again.');

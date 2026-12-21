@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Mail, MessageCircle, ShieldCheck, CheckCircle2, Send, PhoneCall, Loader2, ArrowRight } from 'lucide-react';
 import type { Dict } from '@/types/dict';
+import { sendToWeb3Forms } from '@/lib/sendWeb3Form';
 
 interface ContactSectionProps {
   locale: string;
@@ -65,6 +66,7 @@ export function ContactSection({ locale, dict }: ContactSectionProps) {
       if (!res.ok) {
         throw new Error('Server response failed');
       }
+      await sendToWeb3Forms({ type: 'contact', name, email, phone, company, interest, message });
 
       setSubmitted(true);
     } catch (err) {
